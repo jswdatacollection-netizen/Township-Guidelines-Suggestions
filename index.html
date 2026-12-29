@@ -115,6 +115,7 @@ const GUIDELINES_PDF = "Township_Guidelines.pdf";
 
 const $ = id => document.getElementById(id);
 let found = null;   // employee found in the Employees tab
+const val = id => { const el = $(id); return el ? el.value.trim() : ""; };   // safe even if a question is removed
 
 // Look up Name and Department from the Employees tab when the Employee ID is entered
 async function lookup(){
@@ -158,10 +159,10 @@ $("f").addEventListener("submit", async ev => {
 
   const data = {
     empId, name: found.name, dept: found.dept,
-    q1: $("q1").value.trim(), q2: $("q2").value.trim(), q3: "", q4: $("q4").value.trim(),
-    confidential: "No"
+    q1: val("q1"), q2: val("q2"), q3: val("q3"), q4: val("q4"),
+    confidential: ($("confidential") && $("confidential").checked) ? "Yes" : "No"
   };
-  const anyInput = data.q1 || data.q2 || data.q4;
+  const anyInput = data.q1 || data.q2 || data.q3 || data.q4;
   if (!anyInput) return showErr("Please answer at least one question in section B.");
   if (!SCRIPT_URL.startsWith("https://")) return showErr("The form is not connected yet. Please contact HR.");
 
