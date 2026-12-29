@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Township Feedback – JSW Cement Nandyal Works</title>
+<style>
+  :root{--navy:#12355b;--bg:#eef2f7;--card:#fff;--ink:#1c2733;--muted:#5b6b7c;--line:#d5dde7;--accent:#1d5fa8;--ok:#1e7d3a;--err:#b3261e}
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink)}
+  header{background:var(--navy);color:#fff;padding:20px 16px 18px}
+  header .wrap,main{max-width:720px;margin:0 auto}
+  header small{opacity:.85;font-size:.85rem}
+  header h1{margin:4px 0 2px;font-size:1.35rem;line-height:1.3}
+  header p{margin:6px 0 0;font-size:.9rem;opacity:.9}
+  main{padding:16px}
+  .card{background:var(--card);border-radius:12px;padding:18px 16px;margin-bottom:14px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+  .card h2{margin:0 0 4px;font-size:1.05rem;color:var(--navy)}
+  .card .hint{margin:0 0 12px;color:var(--muted);font-size:.88rem}
+  label.f{display:block;font-weight:600;font-size:.92rem;margin:12px 0 4px}
+  label.f .req{color:var(--err)}
+  input[type=text],input[type=tel],select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff;color:var(--ink)}
+  textarea{min-height:84px;resize:vertical}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+  @media(max-width:560px){.row2{grid-template-columns:1fr}}
+  .group{border-top:1px solid var(--line);padding:12px 0 6px}
+  .group:first-of-type{border-top:0;padding-top:2px}
+  .group b{display:block;font-size:.93rem;margin-bottom:6px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips label{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:20px;padding:7px 12px;font-size:.9rem;cursor:pointer;background:#fafbfd;user-select:none}
+  .chips input{accent-color:var(--accent);width:16px;height:16px;margin:0}
+  .chips label:has(input:checked){border-color:var(--accent);background:#e8f0fb}
+  .radios{display:flex;flex-wrap:wrap;gap:8px}
+  .check{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:.9rem}
+  .check input{width:18px;height:18px;margin-top:2px;accent-color:var(--accent)}
+  button{width:100%;padding:14px;border:0;border-radius:10px;background:var(--navy);color:#fff;font:600 1.05rem system-ui,Arial,sans-serif;cursor:pointer}
+  button:disabled{opacity:.6;cursor:wait}
+  .msg{padding:12px 14px;border-radius:8px;margin-bottom:14px;font-size:.93rem;display:none}
+  .msg.err{display:block;background:#fdecea;color:var(--err)}
+  .done{text-align:center;padding:34px 18px}
+  .done h2{color:var(--ok);font-size:1.3rem;margin:0 0 6px}
+  .closed h2{color:var(--navy)}
+  input[readonly]{background:#f3f6fa;color:var(--ink)}
+  .lookup{margin:6px 0 0;font-size:.85rem;min-height:1.2em;color:var(--muted)}
+  .lookup.bad{color:var(--err)}
+  .lookup.good{color:var(--ok)}
+  a{color:var(--accent)}
+  footer{text-align:center;color:var(--muted);font-size:.8rem;padding:6px 16px 26px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <small>JSW Cement Limited, Nandyal Works</small>
+  <h1>Township – Your Needs &amp; Suggestions</h1>
+  <p>Takes about 5 minutes. <span id="lastDate"></span></p>
+</div></header>
+
+<main>
+  <div id="formArea">
+    <div class="card">
+      <p style="margin:0">Please read the <b>Township Guidelines</b> shared with you <span id="guideLink"></span>, then tell us anything they do not cover – rules that are unclear, situations not addressed, or suggestions. Your inputs will be reviewed by the Township Committee.</p>
+    </div>
+
+    <div id="err" class="msg"></div>
+
+    <form id="f" novalidate>
+      <div class="card">
+        <h2>A. About you</h2>
+        <label class="f" for="empId">Employee ID <span class="req">*</span></label>
+        <input type="text" id="empId" name="empId" inputmode="numeric" autocomplete="off" required placeholder="Enter your Employee ID">
+        <p id="lookupMsg" class="lookup"></p>
+        <div class="row2">
+          <div><label class="f" for="name">Name</label>
+            <input type="text" id="name" readonly tabindex="-1" placeholder="Filled automatically"></div>
+          <div><label class="f" for="dept">Department</label>
+            <input type="text" id="dept" readonly tabindex="-1" placeholder="Filled automatically"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>B. Your questions and suggestions</h2>
+        <label class="f" for="q1">1. Is any rule in the guidelines unclear? (please give the clause number)</label>
+        <textarea id="q1" name="q1"></textarea>
+        <label class="f" for="q2">2. Is there any situation in your family that the guidelines do not cover?</label>
+        <textarea id="q2" name="q2"></textarea>
+        <label class="f" for="q3">3. Do you expect any difficulty in following a rule?</label>
+        <textarea id="q3" name="q3"></textarea>
+        <label class="f" for="q4">4. Any other suggestions to make the township a better place to live?</label>
+        <textarea id="q4" name="q4"></textarea>
+        <label class="check"><input type="checkbox" id="confidential" name="confidential">Share my suggestions with the Committee without my name (HR will still see it to reply to me).</label>
+      </div>
+
+      <button type="submit" id="btn">Submit</button>
+    </form>
+  </div>
+
+  <div id="doneArea" class="card done" style="display:none">
+    <h2>Thank you!</h2>
+    <p>Your inputs have been recorded. HR will share answers to common questions with everyone.</p>
+    <p style="color:var(--muted);font-size:.88rem">Submitted again with the same Employee ID? Your latest entry replaces the earlier one.</p>
+  </div>
+
+  <div id="closedArea" class="card done closed" style="display:none">
+    <h2>Feedback closed</h2>
+    <p id="closedText">The last date for submission has passed. Please contact HR for any queries.</p>
+  </div>
+</main>
+<footer>JSW Cement Limited, Nandyal Works – HR Department</footer>
+
+<script>
+/* ====== SETTINGS: paste your Apps Script web app URL below (ends with /exec) ====== */
+const SCRIPT_URL = "PASTE_YOUR_APPS_SCRIPT_URL_HERE";
+/* Optional: name of the guidelines PDF if you upload it to the same GitHub repository */
+const GUIDELINES_PDF = "Township_Guidelines.pdf";
+/* ================================================================================ */
+
+
+const $ = id => document.getElementById(id);
+let found = null;   // employee found in the Employees tab
+
+// Look up Name and Department from the Employees tab when the Employee ID is entered
+async function lookup(){
+  const id = $("empId").value.trim(), m = $("lookupMsg");
+  found = null; $("name").value = ""; $("dept").value = ""; m.className = "lookup"; m.textContent = "";
+  if (!id) return;
+  if (!SCRIPT_URL.startsWith("https://")) { m.className = "lookup bad"; m.textContent = "The form is not connected yet. Please contact HR."; return; }
+  m.textContent = "Checking…";
+  try {
+    const r = await fetch(SCRIPT_URL + "?action=emp&id=" + encodeURIComponent(id));
+    const e = await r.json();
+    if (id !== $("empId").value.trim()) return;           // ID changed while checking
+    if (e.found) { found = { id, name: e.name, dept: e.dept }; $("name").value = e.name; $("dept").value = e.dept; m.className = "lookup good"; m.textContent = "✓ Employee found"; $("err").className = "msg"; }
+    else { m.className = "lookup bad"; m.textContent = "Employee ID not found. Please check, or contact HR."; }
+  } catch (err) { m.className = "lookup bad"; m.textContent = "Could not check the Employee ID. Please check your internet and try again."; }
+}
+$("empId").addEventListener("change", lookup);
+$("empId").addEventListener("blur", () => { if (!found || found.id !== $("empId").value.trim()) lookup(); });
+if (GUIDELINES_PDF) {
+  const a = document.createElement("a"); a.href = GUIDELINES_PDF; a.target = "_blank"; a.rel = "noopener"; a.textContent = "(open)";
+  $("guideLink").appendChild(a);
+}
+
+function showErr(t){ const e = $("err"); e.textContent = t; e.className = "msg err"; e.scrollIntoView({behavior:"smooth", block:"center"}); }
+function showClosed(text){ $("formArea").style.display = "none"; $("closedArea").style.display = "block"; if (text) $("closedText").textContent = text; }
+
+// Check whether feedback is open (closing date comes from the Settings tab of the Google Sheet)
+if (SCRIPT_URL.startsWith("https://")) {
+  fetch(SCRIPT_URL + "?action=status").then(r => r.json()).then(s => {
+    if (s.closeAt) $("lastDate").textContent = "Last date: " + s.closeAt;
+    if (s.open === false) showClosed("Feedback closed on " + (s.closeAt || "the last date") + ". Please contact HR for any queries.");
+  }).catch(() => {});
+}
+
+$("f").addEventListener("submit", async ev => {
+  ev.preventDefault();
+  $("err").className = "msg";
+  const empId = $("empId").value.trim();
+  if (!empId) return showErr("Please enter your Employee ID."), $("empId").focus();
+  if (!found || found.id !== empId) { await lookup(); if (!found) return showErr("Employee ID not found. Please check, or contact HR."), $("empId").focus(); }
+
+  const data = {
+    empId, name: found.name, dept: found.dept,
+    q1: $("q1").value.trim(), q2: $("q2").value.trim(), q3: $("q3").value.trim(), q4: $("q4").value.trim(),
+    confidential: $("confidential").checked ? "Yes" : "No"
+  };
+  const anyInput = data.q1 || data.q2 || data.q3 || data.q4;
+  if (!anyInput) return showErr("Please answer at least one question in section B.");
+  if (!SCRIPT_URL.startsWith("https://")) return showErr("The form is not connected yet. Please contact HR.");
+
+  const btn = $("btn"); btn.disabled = true; btn.textContent = "Submitting…";
+  try {
+    const r = await fetch(SCRIPT_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(data) });
+    const res = await r.json();
+    if (res.ok) { $("formArea").style.display = "none"; $("doneArea").style.display = "block"; window.scrollTo(0, 0); }
+    else if (res.error === "closed") showClosed();
+    else throw new Error(res.error || "error");
+  } catch (e) {
+    showErr("Could not submit. Please check your internet connection and try again. If it still fails, contact HR.");
+  } finally { btn.disabled = false; btn.textContent = "Submit"; }
+});
+</script>
+</body>
+</html>
